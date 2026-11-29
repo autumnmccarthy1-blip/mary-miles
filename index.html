@@ -428,7 +428,20 @@ $("removeBtn").addEventListener("click", async () => { const rb = $("removeBtn")
   try { await backend.removeWalker(editing.id); if (store.get("mm-me")===editing.id) store.set("mm-me",""); $("who").value = ""; edlg.close(); }
   catch(e){ rb.textContent = "Couldn't remove. Try again"; delete rb.dataset.sure; } });
 
-render(); start();
+/* ---------- auto-update: reload when a newer version is published ---------- */
+const APP_VERSION = "2026-11-29b";
+function checkUpdate(){
+  fetch("version.txt?t="+Date.now(), {cache:"no-store"}).then(r => r.ok ? r.text() : "").then(v => { v = v.trim();
+    if (!v || v === APP_VERSION) return;
+    let tried = null; try { tried = sessionStorage.getItem("mm-upd"); } catch(e){}
+    if (tried === v) return;
+    try { sessionStorage.setItem("mm-upd", v); } catch(e){}
+    location.replace(location.pathname + "?v=" + encodeURIComponent(v));
+  }).catch(()=>{});
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
+
+render(); start(); checkUpdate();
 }
 </script>
 </body>
