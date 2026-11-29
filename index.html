@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mary Miles</title>
+<meta name="description" content="Walking with Mary and Joseph from Nazareth to Bethlehem this Advent.">
+<meta name="theme-color" content="#122a5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mary Miles">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tender, reverent, family warmth; few hues and lots of air.
+IDEA: an illuminated pilgrim's map, the road from Nazareth to Bethlehem with each walker on it.
+PICTURE: the route map itself, large, with everyone's marker and the gold star at Bethlehem.
+COLOUR and TYPE: Marian deep blue ground, light blue support, gold accent; Cormorant Garamond titles, Nunito Sans body.
+LAYOUT: phone first, one calm column of cards; header, hero, map, log miles, walkers, reflection.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4fb,#0b1a3a);--card:light-dark(#ffffff,#132a57);--ink:light-dark(#122a5c,#eef4fb);
+--soft:light-dark(#4a6290,#a9c3e6);--line:light-dark(#d6e3f3,#24427a);--blue:#122a5c;--sky:#a9c8ec;--gold:#c9a227;--gold2:#e9c968;
+--field:light-dark(#f5f9fe,#0f2249)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) max(18px,env(safe-area-inset-right)) 16px max(18px,env(safe-area-inset-left));position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px #0003}
+header svg{flex:none}
+header h1{font:700 30px/1 "Cormorant Garamond",serif;margin:0;letter-spacing:.01em}
+header .day{margin-left:auto;text-align:right;font-size:13px;color:var(--sky);line-height:1.3}
+header .day b{display:block;color:var(--gold2);font-size:16px}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px #0001,0 6px 24px #12305d14}
+h2{font:700 26px/1.1 "Cormorant Garamond",serif;margin:0 0 4px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 12px}
+.hero{padding:0;overflow:hidden;position:relative;aspect-ratio:16/9;background:var(--blue)}
+.hero.photo{aspect-ratio:1/1;max-height:70vh}.hero.photo img{object-position:50% 62%}
+.hero img,.hero svg{width:100%;height:100%;object-fit:cover;display:block}
+.hero .cap{position:absolute;left:16px;right:16px;bottom:12px;color:#fff;font:600 21px/1.2 "Cormorant Garamond",serif;text-shadow:0 1px 8px #000a;text-wrap:balance}
+.mapwrap{position:relative;background:linear-gradient(#f4ecd6,#efe3c4);border-radius:14px;overflow:hidden;border:1px solid #d9c79a}
+.mapwrap svg{display:block;width:100%;height:auto}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;text-align:center}
+.totals div{background:var(--field);border-radius:12px;padding:8px 4px}
+.totals b{display:block;font:700 24px/1.1 "Cormorant Garamond",serif;color:var(--ink)}
+.totals span{font-size:13px;color:var(--soft)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+select,input{width:100%;font:16px "Nunito Sans",sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);min-height:48px}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--gold2);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;min-height:48px;font:600 15px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+:root:not([data-theme=light]) .seg button[aria-pressed=true]{border-color:var(--gold)}
+.btn{display:block;width:100%;margin-top:16px;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:#13234a;font:700 17px "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 2px 0 #9c7c16}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none;margin-top:10px;font-size:15px;min-height:46px}
+.msg{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--soft);text-align:center}
+.walker{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.walker:first-of-type{border-top:0}
+.dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:0 1px 4px #0003}
+.walker .nm{font-weight:700}
+.walker .bar{height:8px;border-radius:5px;background:var(--field);margin-top:5px;overflow:hidden;border:1px solid var(--line)}
+.walker .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--gold));border-radius:5px}
+.walker .mi{font-weight:700;white-space:nowrap;text-align:right}
+.walker .mi small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.feed li:first-child{border-top:0}
+.feed .when{color:var(--soft);font-size:13px;white-space:nowrap;margin-left:auto}
+.feed button{background:none;border:0;color:var(--soft);font-size:13px;text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px}
+.verse{font:500 21px/1.4 "Cormorant Garamond",serif;margin:8px 0;text-wrap:pretty}
+.ref{color:var(--gold);font-weight:700;font-size:14px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:6px 0 0}
+.empty{color:var(--soft);font-size:15px;text-align:center;padding:10px 0}
+.banner{background:#fff4d1;color:#5a4300;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none}
+dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,420px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0b1a3acc}
+@media (prefers-reduced-motion:no-preference){.mk{transition:transform .8s ease}.walker .bar i{transition:width .8s ease}}
+</style>
+</head>
+<body>
+<header>
+  <svg width="34" height="34" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-19 3-3 19 0 3 3 0 19-3 3-19 0-3-3Z" fill="#c9a227"/><path d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="#f0d27a" transform="rotate(45)"/><circle r="3" fill="#fff4d6"/></svg>
+  <h1>Mary Miles</h1>
+  <div class="day" id="dayLabel"></div>
+</header>
+<main>
+  <div class="banner" id="banner"></div>
+
+  <section class="card hero" id="hero" aria-label="Mary and Joseph's journey">
+    <!-- HERO IMAGE: set HERO_IMAGE below to the picture of Mary traveling -->
+    <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a3a"/><stop offset=".7" stop-color="#284f94"/><stop offset="1" stop-color="#7fa6d8"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#f6dd8c" stop-opacity=".8"/><stop offset="1" stop-color="#f6dd8c" stop-opacity="0"/></radialGradient></defs>
+      <rect width="640" height="360" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".7"><circle cx="60" cy="40" r="1.4"/><circle cx="140" cy="90" r="1"/><circle cx="210" cy="30" r="1.6"/><circle cx="320" cy="70" r="1"/><circle cx="560" cy="50" r="1.3"/><circle cx="600" cy="120" r="1"/><circle cx="380" cy="24" r="1.2"/><circle cx="90" cy="140" r="1"/></g>
+      <circle cx="470" cy="86" r="70" fill="url(#glow)"/>
+      <path d="M470 40l6 40 40 6-40 6-6 40-6-40-40-6 40-6z" fill="#e9c968"/><circle cx="470" cy="86" r="5" fill="#fff8e0"/>
+      <path d="M0 270C120 220 220 250 330 235S540 200 640 230V360H0Z" fill="#3c6aa8"/>
+      <path d="M0 300C140 270 260 300 380 285S560 260 640 280V360H0Z" fill="#a9c8ec"/>
+      <path d="M90 360C200 330 300 320 420 300" stroke="#e9c968" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <g transform="translate(400 238)"><rect x="-18" y="38" width="22" height="24" fill="#122a5c"/><rect x="8" y="30" width="16" height="32" fill="#122a5c"/><rect x="28" y="42" width="24" height="20" fill="#122a5c"/><path d="M6 30h20l-10-10z" fill="#122a5c"/></g>
+    </svg>
+    <div class="cap">Walking with Mary and Joseph, Nazareth to Bethlehem</div>
+  </section>
+
+  <section class="card" aria-labelledby="mapTitle">
+    <h2 id="mapTitle">The road to Bethlehem</h2>
+    <p class="sub">90 miles each, from the first Sunday of Advent to Christmas Eve.</p>
+    <div class="mapwrap"><svg id="map" viewBox="0 0 320 470" role="img" aria-label="Map of the route with each walker's position"></svg></div>
+    <div class="totals">
+      <div><b id="tGroup">0</b><span>group miles</span></div>
+      <div><b id="tPace">0</b><span>on pace today</span></div>
+      <div><b id="tDone">0</b><span>reached Bethlehem</span></div>
+    </div>
+    <p class="note">Route is approximate. The gold star marks where you'd be today to arrive on Christmas Eve.</p>
+  </section>
+
+  <section class="card" aria-labelledby="logTitle">
+    <h2 id="logTitle">Log your miles</h2>
+    <form id="logForm" autocomplete="off">
+      <label for="who">Who's walking?</label>
+      <select id="who" required></select>
+      <div class="row">
+        <div><label for="miles">Miles</label><input id="miles" type="number" inputmode="decimal" min="0.1" max="60" step="0.01" placeholder="2.5" required></div>
+        <div><label for="day">Day</label><input id="day" type="date" required></div>
+      </div>
+      <label id="actLabel">Activity</label>
+      <div class="seg" role="group" aria-labelledby="actLabel" id="act">
+        <button type="button" data-a="walk" aria-pressed="true">Walk</button>
+        <button type="button" data-a="run" aria-pressed="false">Run</button>
+        <button type="button" data-a="bike" aria-pressed="false">Bike</button>
+      </div>
+      <button class="btn" type="submit" id="saveBtn">Add miles</button>
+      <p class="msg" id="logMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="wTitle">
+    <h2 id="wTitle">Our pilgrims</h2>
+    <div id="walkers"><p class="empty">Loading…</p></div>
+    <button class="btn ghost" type="button" id="addBtn">Add a walker</button>
+  </section>
+
+  <section class="card" aria-labelledby="rTitle">
+    <h2 id="rTitle">Today's reflection</h2>
+    <div class="ref" id="rRef"></div>
+    <p class="verse" id="rText"></p>
+    <p class="sub" id="rNote" style="margin:0"></p>
+  </section>
+
+  <section class="card" aria-labelledby="fTitle">
+    <h2 id="fTitle">Recent steps</h2>
+    <ul class="feed" id="feed"><li class="empty">No miles logged yet.</li></ul>
+  </section>
+</main>
+
+<dialog id="addDlg">
+  <form id="addForm" method="dialog">
+    <h2>Add a walker</h2>
+    <label for="newName">Name</label>
+    <input id="newName" maxlength="24" placeholder="e.g. Grandma Rose" required>
+    <button class="btn" type="submit">Join the journey</button>
+    <button class="btn ghost" type="button" id="cancelAdd">Cancel</button>
+  </form>
+</dialog>
+
+<script>
+{
+/* ======== SETTINGS: edit these ======== */
+const GOAL = 90;                       // miles each
+const START = "2026-11-29", END = "2026-12-24";
+const HERO_IMAGE = "mary.jpg";         // the hero picture of Mary traveling
+const SUPABASE_URL = "";               // filled in when the app gets its own website
+const SUPABASE_KEY = "";
+/* Daily scripture and reflections, by date. Add as many as you like. */
+const REFLECTIONS = {
+  // "2026-11-29": { ref: "Luke 1:26-38", text: "…", note: "A thought for today…" },
+};
+const THEME_VERSE = { ref: "Luke 2:4-5", text: "And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem… with Mary his espoused wife, being great with child." };
+/* ====================================== */
+
+const COLORS = ["#1f4fa3","#c0392b","#2a8c82","#8e44ad","#d35400","#2c3e50","#b8860b","#e84393","#16a085","#6d4c41","#3d5afe","#7f8c8d"];
+const PLACES = [ // [x,y,name,label side]
+  [92,40,"Nazareth","l"],[120,92,"Jezreel Valley","l"],[196,132,"Beth Shean","r"],[214,200,"",""],[222,272,"Jordan Valley","r"],
+  [220,338,"Jericho","r"],[168,368,"",""],[122,388,"Jerusalem","l"],[112,430,"Bethlehem","l"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parseDay = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const fmt = n => (Math.round(n*10)/10).toLocaleString(undefined,{maximumFractionDigits:1});
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+
+let walkers = [], entries = [], activity = "walk", backend = null;
+
+/* ---------- day / pace ---------- */
+const today = ymd(new Date());
+const totalDays = Math.round((parseDay(END)-parseDay(START))/864e5)+1;
+const dayNum = Math.round((parseDay(today)-parseDay(START))/864e5)+1;
+const paceMiles = Math.max(0, Math.min(GOAL, GOAL*dayNum/totalDays));
+$("dayLabel").innerHTML = dayNum < 1 ? "<b>Starts Nov 29</b>Advent" : dayNum > totalDays ? "<b>Merry Christmas</b>journey's end" : "<b>Day "+dayNum+"</b>of "+totalDays;
+$("day").value = today; $("day").max = today;
+
+/* ---------- hero ---------- */
+if (HERO_IMAGE) { const svg = $("hero").querySelector("svg"); const img = new Image(); img.alt = "Mary traveling to Bethlehem"; img.src = HERO_IMAGE; svg.replaceWith(img); $("hero").classList.add("photo"); }
+
+/* ---------- reflection ---------- */
+const r = REFLECTIONS[today];
+$("rRef").textContent = r ? r.ref : THEME_VERSE.ref;
+$("rText").textContent = r ? r.text : THEME_VERSE.text;
+$("rNote").textContent = r ? (r.note || "") : "Daily reflections are coming soon.";
+
+/* ---------- map ---------- */
+const mapEl = $("map");
+function smoothPath(pts){ let d = "M"+pts[0][0]+" "+pts[0][1];
+  for (let i=0;i<pts.length-1;i++){ const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+    d += " C"+(p1[0]+(p2[0]-p0[0])/6)+" "+(p1[1]+(p2[1]-p0[1])/6)+" "+(p2[0]-(p3[0]-p1[0])/6)+" "+(p2[1]-(p3[1]-p1[1])/6)+" "+p2[0]+" "+p2[1]; }
+  return d; }
+const routeD = smoothPath(PLACES);
+mapEl.innerHTML = `
+  <path d="M0 0H46C40 80 30 160 22 240S8 400 0 470Z" fill="#a9c8ec"/><text x="10" y="300" transform="rotate(-80 10 300)" font-size="10" fill="#3d6aa6" font-style="italic">Mediterranean Sea</text>
+  <ellipse cx="236" cy="62" rx="16" ry="26" fill="#a9c8ec"/><text x="256" y="58" font-size="9" fill="#3d6aa6" font-style="italic">Sea of</text><text x="256" y="69" font-size="9" fill="#3d6aa6" font-style="italic">Galilee</text>
+  <path d="M236 88C244 140 230 190 242 240S236 330 246 380" stroke="#7fa6d8" stroke-width="3" fill="none"/><text x="250" y="210" font-size="9" fill="#3d6aa6" font-style="italic">Jordan River</text>
+  <ellipse cx="250" cy="420" rx="16" ry="40" fill="#a9c8ec"/><text x="270" y="420" font-size="9" fill="#3d6aa6" font-style="italic">Dead</text><text x="270" y="431" font-size="9" fill="#3d6aa6" font-style="italic">Sea</text>
+  <path id="route" d="${routeD}" stroke="#122a5c" stroke-opacity=".25" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path id="routeDone" d="${routeD}" stroke="#c9a227" stroke-width="3" fill="none" stroke-dasharray="3 6" stroke-linecap="round"/>
+  ${PLACES.filter(p=>p[2]).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="#122a5c" stroke-width="2"/>
+    <text x="${p[3]==="l"?p[0]-13:p[0]+9}" y="${p[1]+4}" text-anchor="${p[3]==="l"?"end":"start"}" font-size="12" font-weight="700" fill="#122a5c" font-family="Cormorant Garamond,serif">${p[2]}</text>`).join("")}
+  <g transform="translate(112 430)"><path d="M0-17 3-3 17 0 3 3 0 17-3 3-17 0-3-3Z" fill="#c9a227" transform="translate(18 -22) scale(.8)"/></g>
+  <g id="paceMk" class="mk"><path d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="#c9a227" stroke="#7a5f0d" stroke-width=".8"/></g>
+  <g id="markers"></g>
+  <text x="300" y="20" text-anchor="end" font-size="11" fill="#5a4a20" font-family="Cormorant Garamond,serif">N ↑</text>`;
+const routeEl = mapEl.querySelector("#route");
+const L = routeEl.getTotalLength();
+const at = miles => routeEl.getPointAtLength(L*Math.max(0,Math.min(1,miles/GOAL)));
+{ const p = at(paceMiles); $("paceMk").setAttribute("transform",`translate(${p.x} ${p.y})`); }
+
+/* ---------- render ---------- */
+const colorOf = w => w.color || COLORS[walkers.indexOf(w)%COLORS.length];
+const initials = n => n.trim().split(/\s+/).map(s=>s[0]).slice(0,2).join("").toUpperCase();
+function render(){
+  const tot = {}; for (const e of entries) tot[e.walker_id] = (tot[e.walker_id]||0) + Number(e.miles||0);
+  const list = walkers.map(w => ({w, mi: tot[w.id]||0})).sort((a,b)=>b.mi-a.mi || a.w.name.localeCompare(b.w.name));
+  // totals
+  $("tGroup").textContent = fmt(list.reduce((s,x)=>s+x.mi,0));
+  $("tPace").textContent = fmt(paceMiles)+" mi";
+  $("tDone").textContent = list.filter(x=>x.mi>=GOAL).length+" of "+list.length;
+  // markers, fanned out when close together
+  const placed = [];
+  $("markers").innerHTML = [...list].reverse().map(({w,mi}) => {
+    const p = at(mi); let x = p.x, y = p.y, n = placed.filter(q=>Math.hypot(q[0]-p.x,q[1]-p.y)<14).length;
+    placed.push([p.x,p.y]); if (n) { const ring = Math.ceil(n/5), a = -1.3 + ((n-1)%5)*0.65; x += Math.cos(a)*15*ring; y += Math.sin(a)*15*ring; }
+    return `<g class="mk" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><title>${esc(w.name)}: ${fmt(mi)} mi</title><circle r="10" fill="${esc(colorOf(w))}" stroke="#fff" stroke-width="2"/><text y="3.6" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Nunito Sans,sans-serif">${esc(initials(w.name))}</text></g>`;
+  }).join("");
+  // walkers
+  $("walkers").innerHTML = list.length ? list.map(({w,mi}) => `<div class="walker"><div class="dot" style="background:${esc(colorOf(w))}">${esc(initials(w.name))}</div>
+    <div><div class="nm">${esc(w.name)}${mi>=GOAL?" ★":""}</div><div class="bar"><i style="width:${Math.min(100,mi/GOAL*100)}%"></i></div></div>
+    <div class="mi">${fmt(mi)} mi<small>${mi>=GOAL?"in Bethlehem":fmt(GOAL-mi)+" to go"}</small></div></div>`).join("")
+    : `<p class="empty">No walkers yet. Tap "Add a walker" to start.</p>`;
+  // who select
+  const me = store.get("mm-me"), sel = $("who"), cur = sel.value || me;
+  sel.innerHTML = `<option value="" disabled ${cur?"":"selected"}>Choose your name</option>` + [...walkers].sort((a,b)=>a.name.localeCompare(b.name)).map(w=>`<option value="${esc(w.id)}" ${w.id===cur?"selected":""}>${esc(w.name)}</option>`).join("");
+  // feed
+  const byId = Object.fromEntries(walkers.map(w=>[w.id,w]));
+  const recent = [...entries].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,20);
+  const verb = {walk:"walked",run:"ran",bike:"biked"};
+  $("feed").innerHTML = recent.length ? recent.map(e => { const w = byId[e.walker_id]; const d = parseDay(e.day);
+    return `<li><span><b>${esc(w?w.name:"Someone")}</b> ${verb[e.activity]||"walked"} ${fmt(Number(e.miles))} mi</span><span class="when">${d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span>${e.walker_id===store.get("mm-me")?`<button data-del="${esc(e.id)}" aria-label="Remove this entry">Undo</button>`:""}</li>`; }).join("")
+    : `<li class="empty">No miles logged yet.</li>`;
+}
+
+/* ---------- backends ---------- */
+function banner(t){ const b=$("banner"); b.textContent=t; b.style.display=t?"block":"none"; }
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2));
+
+function supabaseBackend(){
+  const h = {apikey:SUPABASE_KEY, Authorization:"Bearer "+SUPABASE_KEY, "Content-Type":"application/json"};
+  const api = (path, opt={}) => fetch(SUPABASE_URL+"/rest/v1/"+path, {...opt, headers:{...h, ...(opt.headers||{})}}).then(r => { if(!r.ok) throw new Error(r.status); return r.status===204?null:r.json().catch(()=>null); });
+  let cb; const load = async () => { try { const [w,e] = await Promise.all([api("walkers?select=*&order=created_at"), api("entries?select=*&order=created_at.desc&limit=2000")]); cb(w,e); banner(""); } catch(err){ banner("Can't reach the journey right now. Check your connection."); } };
+  return {
+    subscribe(f){ cb=f; load(); setInterval(()=>{ if(!document.hidden) load(); }, 20000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) load(); }); },
+    addWalker: async w => { await api("walkers",{method:"POST",body:JSON.stringify(w)}); load(); },
+    addEntry: async e => { await api("entries",{method:"POST",body:JSON.stringify(e)}); load(); },
+    deleteEntry: async id => { await api("entries?id=eq."+encodeURIComponent(id),{method:"DELETE"}); load(); }
+  };
+}
+function claudeBackend(db){
+  return {
+    subscribe(f){ let W=null,E=null; const t=setTimeout(()=>banner("Still connecting to the journey…"),10000);
+      const done=()=>{ if(W&&E){ clearTimeout(t); banner(""); f(W,E);} };
+      const err=()=>{ clearTimeout(t); banner("Can't reach the shared journey right now."); };
+      db.collection("walkers").onSnapshot(s=>{ W=s.docs.map(d=>({id:d.id,...d.data()})); done(); }, err);
+      db.collection("entries").onSnapshot(s=>{ E=s.docs.map(d=>({id:d.id,...d.data()})); done(); }, err); },
+    addWalker: w => db.collection("walkers").doc(w.id).set(w),
+    addEntry: e => db.collection("entries").doc(e.id).set(e),
+    deleteEntry: id => db.collection("entries").doc(id).delete()
+  };
+}
+function localBackend(){
+  const read = k => { try { return JSON.parse(store.get(k)||"[]"); } catch(e){ return []; } };
+  let cb; const emit = () => cb(read("mm-w"), read("mm-e"));
+  banner("Preview mode: miles are only saved on this phone for now.");
+  return {
+    subscribe(f){ cb=f; emit(); },
+    addWalker: async w => { store.set("mm-w", JSON.stringify([...read("mm-w"), w])); emit(); },
+    addEntry: async e => { store.set("mm-e", JSON.stringify([...read("mm-e"), e])); emit(); },
+    deleteEntry: async id => { store.set("mm-e", JSON.stringify(read("mm-e").filter(e=>e.id!==id))); emit(); }
+  };
+}
+const onData = (w,e) => { walkers = (w||[]).filter(x=>x&&x.name); entries = (e||[]).filter(x=>x&&x.walker_id); render(); };
+
+async function start(){
+  if (SUPABASE_URL && SUPABASE_KEY) backend = supabaseBackend();
+  else if (window.claude && window.claude.use) {
+    let db = null; try { db = await window.claude.use("db"); } catch(e){}
+    backend = db ? claudeBackend(db) : null;
+    if (!backend) { banner("Please sign in to Claude to see the group's journey."); render(); return; }
+  } else backend = localBackend();
+  backend.subscribe(onData);
+}
+
+/* ---------- events ---------- */
+$("act").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; activity = b.dataset.a;
+  for (const x of $("act").children) x.setAttribute("aria-pressed", String(x===b)); });
+$("who").addEventListener("change", () => store.set("mm-me", $("who").value));
+$("logForm").addEventListener("submit", async ev => { ev.preventDefault(); if(!backend) return;
+  const who = $("who").value, mi = parseFloat($("miles").value), day = $("day").value;
+  if (!who) { $("logMsg").textContent = "Choose your name first."; return; }
+  if (!(mi>0 && mi<=60)) { $("logMsg").textContent = "Enter miles between 0.1 and 60."; return; }
+  $("saveBtn").disabled = true; $("logMsg").textContent = "Saving…";
+  try { await backend.addEntry({id:uid(), walker_id:who, miles:Math.round(mi*100)/100, activity, day, created_at:new Date().toISOString()});
+    store.set("mm-me", who); $("miles").value = ""; const w = walkers.find(x=>x.id===who);
+    $("logMsg").textContent = "Added "+fmt(mi)+" miles for "+(w?w.name:"you")+". Well walked!"; }
+  catch(e){ $("logMsg").textContent = "That didn't save. Please try again."; }
+  $("saveBtn").disabled = false; });
+$("feed").addEventListener("click", async ev => { const b = ev.target.closest("[data-del]"); if(!b||!backend) return;
+  if (b.dataset.sure) { b.textContent = "Removing…"; try { await backend.deleteEntry(b.dataset.del); } catch(e){ b.textContent = "Try again"; } }
+  else { b.dataset.sure = "1"; b.textContent = "Tap to remove"; } });
+const dlg = $("addDlg");
+$("addBtn").addEventListener("click", () => { $("newName").value = ""; dlg.showModal(); $("newName").focus(); });
+$("cancelAdd").addEventListener("click", () => dlg.close());
+$("addForm").addEventListener("submit", async ev => { ev.preventDefault(); const name = $("newName").value.trim().slice(0,24); if(!name||!backend) return;
+  if (walkers.some(w=>w.name.toLowerCase()===name.toLowerCase())) { $("newName").setCustomValidity("That name is already here"); $("newName").reportValidity(); $("newName").setCustomValidity(""); return; }
+  const w = {id:uid(), name, color:COLORS[walkers.length%COLORS.length], created_at:new Date().toISOString()};
+  dlg.close(); try { await backend.addWalker(w); store.set("mm-me", w.id); $("who").value = w.id; render(); } catch(e){ banner("Couldn't add that name. Please try again."); } });
+
+render(); start();
+}
+</script>
+</body>
+</html>
