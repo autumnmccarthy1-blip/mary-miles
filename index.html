@@ -177,8 +177,8 @@ dialog::backdrop{background:#0b1a3acc}
 const GOAL = 90;                       // miles each
 const START = "2026-11-29", END = "2026-12-24";
 const HERO_IMAGE = "mary.jpg";         // the hero picture of Mary traveling
-const SUPABASE_URL = "";               // filled in when the app gets its own website
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://lmnuqkipliihoourcppk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_YVfRgVj9Op5VdIZLH41F-A_dZtKO6hL";  // publishable key: safe to be public
 /* Daily scripture and reflections, by date. Add as many as you like. */
 const REFLECTIONS = {
   // "2026-11-29": { ref: "Luke 1:26-38", text: "…", note: "A thought for today…" },
@@ -281,7 +281,7 @@ function banner(t){ const b=$("banner"); b.textContent=t; b.style.display=t?"blo
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2));
 
 function supabaseBackend(){
-  const h = {apikey:SUPABASE_KEY, Authorization:"Bearer "+SUPABASE_KEY, "Content-Type":"application/json"};
+  const h = {apikey:SUPABASE_KEY, "Content-Type":"application/json", Prefer:"return=minimal"}; if (SUPABASE_KEY.startsWith("eyJ")) h.Authorization = "Bearer "+SUPABASE_KEY;
   const api = (path, opt={}) => fetch(SUPABASE_URL+"/rest/v1/"+path, {...opt, headers:{...h, ...(opt.headers||{})}}).then(r => { if(!r.ok) throw new Error(r.status); return r.status===204?null:r.json().catch(()=>null); });
   let cb; const load = async () => { try { const [w,e] = await Promise.all([api("walkers?select=*&order=created_at"), api("entries?select=*&order=created_at.desc&limit=2000")]); cb(w,e); banner(""); } catch(err){ banner("Can't reach the journey right now. Check your connection."); } };
   return {
@@ -317,12 +317,12 @@ function localBackend(){
 const onData = (w,e) => { walkers = (w||[]).filter(x=>x&&x.name); entries = (e||[]).filter(x=>x&&x.walker_id); render(); };
 
 async function start(){
-  if (SUPABASE_URL && SUPABASE_KEY) backend = supabaseBackend();
-  else if (window.claude && window.claude.use) {
+  if (window.claude && window.claude.use) {
     let db = null; try { db = await window.claude.use("db"); } catch(e){}
     backend = db ? claudeBackend(db) : null;
     if (!backend) { banner("Please sign in to Claude to see the group's journey."); render(); return; }
-  } else backend = localBackend();
+  } else if (SUPABASE_URL && SUPABASE_KEY) backend = supabaseBackend();
+  else backend = localBackend();
   backend.subscribe(onData);
 }
 
