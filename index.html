@@ -63,6 +63,10 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--gold2);out
 .msg{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--soft);text-align:center}
 .walker{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .walker:first-of-type{border-top:0}
+button.walker{width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:0}
+button.walker:first-child{border-top:0}
+.btn.danger{background:transparent;color:#b3261e;border:1.5px solid #e3b4b0;box-shadow:none;font-size:15px;min-height:46px;margin-top:10px}
+.btn.danger.sure{background:#b3261e;color:#fff;border-color:#b3261e}
 .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:0 1px 4px #0003}
 .walker .nm{font-weight:700}
 .walker .bar{height:8px;border-radius:5px;background:var(--field);margin-top:5px;overflow:hidden;border:1px solid var(--line)}
@@ -149,6 +153,7 @@ dialog::backdrop{background:#0b1a3acc}
   <section class="card" aria-labelledby="wTitle">
     <h2 id="wTitle">Our pilgrims</h2>
     <div id="walkers"><p class="empty">Loading…</p></div>
+    <p class="note" id="editHint">Tap a name to change it or leave the journey.</p>
     <button class="btn ghost" type="button" id="addBtn">Add a walker</button>
   </section>
 
@@ -172,6 +177,18 @@ dialog::backdrop{background:#0b1a3acc}
     <input id="newName" maxlength="24" placeholder="e.g. Grandma Rose" required>
     <button class="btn" type="submit">Join the journey</button>
     <button class="btn ghost" type="button" id="cancelAdd">Cancel</button>
+  </form>
+</dialog>
+
+<dialog id="editDlg">
+  <form id="editForm" method="dialog">
+    <h2>Edit walker</h2>
+    <label for="editName">Name</label>
+    <input id="editName" maxlength="24" required>
+    <button class="btn" type="submit">Save name</button>
+    <button class="btn danger" type="button" id="removeBtn">Leave the journey</button>
+    <button class="btn ghost" type="button" id="cancelEdit">Cancel</button>
+    <p class="msg" id="editMsg" role="status"></p>
   </form>
 </dialog>
 
@@ -295,9 +312,9 @@ function render(){
     return `<g class="mk" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><title>${esc(w.name)}: ${fmt(mi)} mi</title><circle r="10" fill="${esc(colorOf(w))}" stroke="#fff" stroke-width="2"/><text y="3.6" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Nunito Sans,sans-serif">${esc(initials(w.name))}</text></g>`;
   }).join("");
   // walkers
-  $("walkers").innerHTML = list.length ? list.map(({w,mi}) => `<div class="walker"><div class="dot" style="background:${esc(colorOf(w))}">${esc(initials(w.name))}</div>
+  $("walkers").innerHTML = list.length ? list.map(({w,mi}) => `<button type="button" class="walker" data-edit="${esc(w.id)}" aria-label="Edit ${esc(w.name)}"><div class="dot" style="background:${esc(colorOf(w))}">${esc(initials(w.name))}</div>
     <div><div class="nm">${esc(w.name)}${mi>=GOAL?" ★":""}</div><div class="bar"><i style="width:${Math.min(100,mi/GOAL*100)}%"></i></div></div>
-    <div class="mi">${fmt(mi)} mi<small>${mi>=GOAL?"in Bethlehem":fmt(GOAL-mi)+" to go"}</small></div></div>`).join("")
+    <div class="mi">${fmt(mi)} mi<small>${mi>=GOAL?"in Bethlehem":fmt(GOAL-mi)+" to go"}</small></div></button>`).join("")
     : `<p class="empty">No walkers yet. Tap "Add a walker" to start.</p>`;
   // who select
   const me = store.get("mm-me"), sel = $("who"), cur = sel.value || me;
@@ -323,7 +340,9 @@ function supabaseBackend(){
     subscribe(f){ cb=f; load(); setInterval(()=>{ if(!document.hidden) load(); }, 20000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) load(); }); },
     addWalker: async w => { await api("walkers",{method:"POST",body:JSON.stringify(w)}); load(); },
     addEntry: async e => { await api("entries",{method:"POST",body:JSON.stringify(e)}); load(); },
-    deleteEntry: async id => { await api("entries?id=eq."+encodeURIComponent(id),{method:"DELETE"}); load(); }
+    deleteEntry: async id => { await api("entries?id=eq."+encodeURIComponent(id),{method:"DELETE"}); load(); },
+    renameWalker: async (id,name) => { const r = await api("walkers?id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({name})}); if(!r||!r.length) throw new Error("denied"); load(); },
+    removeWalker: async id => { const r = await api("walkers?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:{Prefer:"return=representation"}}); if(!r||!r.length) throw new Error("denied"); load(); }
   };
 }
 function claudeBackend(db){
@@ -335,7 +354,9 @@ function claudeBackend(db){
       db.collection("entries").onSnapshot(s=>{ E=s.docs.map(d=>({id:d.id,...d.data()})); done(); }, err); },
     addWalker: w => db.collection("walkers").doc(w.id).set(w),
     addEntry: e => db.collection("entries").doc(e.id).set(e),
-    deleteEntry: id => db.collection("entries").doc(id).delete()
+    deleteEntry: id => db.collection("entries").doc(id).delete(),
+    renameWalker: (id,name) => db.collection("walkers").doc(id).update({name}),
+    removeWalker: async id => { for (const e of entries.filter(e=>e.walker_id===id)) await db.collection("entries").doc(e.id).delete(); await db.collection("walkers").doc(id).delete(); }
   };
 }
 function localBackend(){
@@ -346,7 +367,9 @@ function localBackend(){
     subscribe(f){ cb=f; emit(); },
     addWalker: async w => { store.set("mm-w", JSON.stringify([...read("mm-w"), w])); emit(); },
     addEntry: async e => { store.set("mm-e", JSON.stringify([...read("mm-e"), e])); emit(); },
-    deleteEntry: async id => { store.set("mm-e", JSON.stringify(read("mm-e").filter(e=>e.id!==id))); emit(); }
+    deleteEntry: async id => { store.set("mm-e", JSON.stringify(read("mm-e").filter(e=>e.id!==id))); emit(); },
+    renameWalker: async (id,name) => { store.set("mm-w", JSON.stringify(read("mm-w").map(w=>w.id===id?{...w,name}:w))); emit(); },
+    removeWalker: async id => { store.set("mm-w", JSON.stringify(read("mm-w").filter(w=>w.id!==id))); store.set("mm-e", JSON.stringify(read("mm-e").filter(e=>e.walker_id!==id))); emit(); }
   };
 }
 const onData = (w,e) => { walkers = (w||[]).filter(x=>x&&x.name); entries = (e||[]).filter(x=>x&&x.walker_id); render(); };
@@ -385,6 +408,25 @@ $("addForm").addEventListener("submit", async ev => { ev.preventDefault(); const
   if (walkers.some(w=>w.name.toLowerCase()===name.toLowerCase())) { $("newName").setCustomValidity("That name is already here"); $("newName").reportValidity(); $("newName").setCustomValidity(""); return; }
   const w = {id:uid(), name, color:COLORS[walkers.length%COLORS.length], created_at:new Date().toISOString()};
   dlg.close(); try { await backend.addWalker(w); store.set("mm-me", w.id); $("who").value = w.id; render(); } catch(e){ banner("Couldn't add that name. Please try again."); } });
+
+const edlg = $("editDlg"); let editing = null;
+$("walkers").addEventListener("click", ev => { const b = ev.target.closest("[data-edit]"); if(!b) return;
+  editing = walkers.find(w=>w.id===b.dataset.edit); if(!editing) return;
+  $("editName").value = editing.name; $("editMsg").textContent = "";
+  const rb = $("removeBtn"); rb.classList.remove("sure"); delete rb.dataset.sure; rb.textContent = "Leave the journey";
+  edlg.showModal(); });
+$("cancelEdit").addEventListener("click", () => edlg.close());
+$("editForm").addEventListener("submit", async ev => { ev.preventDefault(); if(!editing||!backend) return;
+  const name = $("editName").value.trim().slice(0,24); if(!name) return;
+  if (name === editing.name) { edlg.close(); return; }
+  if (walkers.some(w=>w.id!==editing.id && w.name.toLowerCase()===name.toLowerCase())) { $("editMsg").textContent = "That name is already taken."; return; }
+  $("editMsg").textContent = "Saving…";
+  try { await backend.renameWalker(editing.id, name); edlg.close(); } catch(e){ $("editMsg").textContent = "That didn't save. Please try again."; } });
+$("removeBtn").addEventListener("click", async () => { const rb = $("removeBtn"); if(!editing||!backend) return;
+  if (!rb.dataset.sure) { rb.dataset.sure = "1"; rb.classList.add("sure"); rb.textContent = "Tap again to remove "+editing.name+" and their miles"; return; }
+  rb.textContent = "Removing…";
+  try { await backend.removeWalker(editing.id); if (store.get("mm-me")===editing.id) store.set("mm-me",""); $("who").value = ""; edlg.close(); }
+  catch(e){ rb.textContent = "Couldn't remove. Try again"; delete rb.dataset.sure; } });
 
 render(); start();
 }

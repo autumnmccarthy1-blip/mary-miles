@@ -20,3 +20,8 @@ create policy "anyone adds walkers" on walkers for insert with check (true);
 create policy "anyone reads entries" on entries for select using (true);
 create policy "anyone adds entries" on entries for insert with check (true);
 create policy "anyone removes entries" on entries for delete using (true);
+
+-- Added Nov 29: let walkers change their name or leave the journey
+grant update, delete on public.walkers to anon;
+create policy "anyone renames walkers" on walkers for update using (true) with check (true);
+create policy "anyone removes walkers" on walkers for delete using (true);
