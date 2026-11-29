@@ -78,7 +78,8 @@ select:focus,input:focus,button:focus-visible{outline:3px solid var(--gold2);out
 .ref{color:var(--gold);font-weight:700;font-size:14px}
 .read{display:block;text-align:center;margin-top:12px;min-height:48px;line-height:48px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:1.5px solid var(--gold)}
 .hint{display:block;font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
-.extras{margin:6px 0 0;padding-left:20px}.extras li{margin:6px 0}.extras a{color:var(--ink);font-size:15px}
+.verse sup{font:700 11px "Nunito Sans",sans-serif;color:var(--gold);margin-right:3px;vertical-align:super}
+.read.ghostlink{background:transparent;color:var(--ink);font-size:15px;min-height:44px;line-height:44px}
 .note{font-size:13px;color:var(--soft);text-align:center;margin:6px 0 0}
 .empty{color:var(--soft);font-size:15px;text-align:center;padding:10px 0}
 .banner{background:#fff4d1;color:#5a4300;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none}
@@ -182,37 +183,38 @@ const START = "2026-11-29", END = "2026-12-24";
 const HERO_IMAGE = "mary.jpg";         // the hero picture of Mary traveling
 const SUPABASE_URL = "https://lmnuqkipliihoourcppk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_YVfRgVj9Op5VdIZLH41F-A_dZtKO6hL";  // publishable key: safe to be public
-/* Daily scripture: Luke 1:26 to 2:20, about 3 verses a day, read in the Ascension Bible.
-   Each day: [chapter, first verse, last verse, section, Ascension extras near these verses] */
+/* Daily scripture: Luke 1:26 to 2:20, about 3 verses a day.
+   Text: Douay-Rheims Bible (Challoner revision), public domain. Each day: [chapter, first verse, last verse, section] */
 const READINGS = [
-  [1,26,28,"The Birth of Jesus Foretold",["Key Event: the Annunciation","What is the significance of the angel Gabriel being the angel to appear to Mary?","Why don't some Christians express a special place in their heart and life regarding Mary?","Is the Hail Mary prayer Biblical?"]],
-  [1,29,31,"The Birth of Jesus Foretold",["Did Mary have free will?"]],
-  [1,32,34,"The Birth of Jesus Foretold",[]],
-  [1,35,36,"The Birth of Jesus Foretold",[]],
-  [1,37,38,"The Birth of Jesus Foretold",["What was Mary's vocational call?"]],
-  [1,39,41,"Mary Visits Elizabeth",[]],
-  [1,42,44,"Mary Visits Elizabeth",[]],
-  [1,45,47,"Mary Visits Elizabeth; Mary's Song of Praise",["What is the significance of the Visitation?"]],
-  [1,48,50,"Mary's Song of Praise",[]],
-  [1,51,53,"Mary's Song of Praise",[]],
-  [1,54,56,"Mary's Song of Praise",[]],
-  [1,57,59,"The Birth of John the Baptist",[]],
-  [1,60,62,"The Birth of John the Baptist",[]],
-  [1,63,65,"The Birth of John the Baptist",[]],
-  [1,66,68,"Zechariah's Prophecy",[]],
-  [1,69,71,"Zechariah's Prophecy",[]],
-  [1,72,74,"Zechariah's Prophecy",[]],
-  [1,75,77,"Zechariah's Prophecy",[]],
-  [1,78,80,"Zechariah's Prophecy",[]],
-  [2,1,3,"The Birth of Jesus",["What was the political scene at the time of Christ's birth?"]],
-  [2,4,6,"The Birth of Jesus",["Is the city of David different from Jerusalem?","Did Mary experience labor pains?","Why do we celebrate Christmas on December 25th?"]],
-  [2,7,9,"The Birth of Jesus; The Shepherds and the Angels",[]],
-  [2,10,12,"The Shepherds and the Angels",[]],
-  [2,13,15,"The Shepherds and the Angels",[]],
-  [2,16,18,"The Shepherds and the Angels",["What is the significance of the manger?"]],
-  [2,19,20,"The Shepherds and the Angels",[]]
+  [1,26,28,"The Birth of Jesus Foretold"],
+  [1,29,31,"The Birth of Jesus Foretold"],
+  [1,32,34,"The Birth of Jesus Foretold"],
+  [1,35,36,"The Birth of Jesus Foretold"],
+  [1,37,38,"The Birth of Jesus Foretold"],
+  [1,39,41,"Mary Visits Elizabeth"],
+  [1,42,44,"Mary Visits Elizabeth"],
+  [1,45,47,"Mary Visits Elizabeth; Mary's Song of Praise"],
+  [1,48,50,"Mary's Song of Praise"],
+  [1,51,53,"Mary's Song of Praise"],
+  [1,54,56,"Mary's Song of Praise"],
+  [1,57,59,"The Birth of John the Baptist"],
+  [1,60,62,"The Birth of John the Baptist"],
+  [1,63,65,"The Birth of John the Baptist"],
+  [1,66,68,"Zechariah's Prophecy"],
+  [1,69,71,"Zechariah's Prophecy"],
+  [1,72,74,"Zechariah's Prophecy"],
+  [1,75,77,"Zechariah's Prophecy"],
+  [1,78,80,"Zechariah's Prophecy"],
+  [2,1,3,"The Birth of Jesus"],
+  [2,4,6,"The Birth of Jesus"],
+  [2,7,9,"The Birth of Jesus; The Shepherds and the Angels"],
+  [2,10,12,"The Shepherds and the Angels"],
+  [2,13,15,"The Shepherds and the Angels"],
+  [2,16,18,"The Shepherds and the Angels"],
+  [2,19,20,"The Shepherds and the Angels"]
 ];
-const THEME_VERSE = { ref: "Luke 2:4-5", text: "And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem… with Mary his espoused wife, being great with child." };
+const VERSES = {"1:26": "And in the sixth month, the angel Gabriel was sent from God into a city of Galilee, called Nazareth,", "1:27": "To a virgin espoused to a man whose name was Joseph, of the house of David: and the virgin's name was Mary.", "1:28": "And the angel being come in, said unto her: Hail, full of grace, the Lord is with thee: blessed art thou among women.", "1:29": "Who having heard, was troubled at his saying and thought with herself what manner of salutation this should be.", "1:30": "And the angel said to her: Fear not, Mary, for thou hast found grace with God.", "1:31": "Behold thou shalt conceive in thy womb and shalt bring forth a son: and thou shalt call his name Jesus.", "1:32": "He shall be great and shall be called the Son of the Most High. And the Lord God shall give unto him the throne of David his father: and he shall reign in the house of Jacob for ever.", "1:33": "And of his kingdom there shall be no end.", "1:34": "And Mary said to the angel: How shall this be done, because I know not man?", "1:35": "And the angel answering, said to her: The Holy Ghost shall come upon thee and the power of the Most High shall overshadow thee. And therefore also the Holy which shall be born of thee shall be called the Son of God.", "1:36": "And behold thy cousin Elizabeth, she also hath conceived a son in her old age: and this is the sixth month with her that is called barren.", "1:37": "Because no word shall be impossible with God.", "1:38": "And Mary said: Behold the handmaid of the Lord: be it done to me according to thy word. And the angel departed from her.", "1:39": "And Mary rising up in those days, went into the hill country with haste into a city of Juda.", "1:40": "And she entered into the house of Zachary and saluted Elizabeth.", "1:41": "And it came to pass that when Elizabeth heard the salutation of Mary, the infant leaped in her womb. And Elizabeth was filled with the Holy Ghost.", "1:42": "And she cried out with a loud voice and said: Blessed art thou among women and blessed is the fruit of thy womb.", "1:43": "And whence is this to me that the mother of my Lord should come to me?", "1:44": "For behold as soon as the voice of thy salutation sounded in my ears, the infant in my womb leaped for joy.", "1:45": "And blessed art thou that hast believed, because those things shall be accomplished that were spoken to thee by the Lord.", "1:46": "And Mary said: My soul doth magnify the Lord.", "1:47": "And my spirit hath rejoiced in God my Saviour.", "1:48": "Because he hath regarded the humility of his handmaid: for behold from henceforth all generations shall call me blessed.", "1:49": "Because he that is mighty hath done great things to me: and holy is his name.", "1:50": "And his mercy is from generation unto generations, to them that fear him.", "1:51": "He hath shewed might in his arm: he hath scattered the proud in the conceit of their heart.", "1:52": "He hath put down the mighty from their seat and hath exalted the humble.", "1:53": "He hath filled the hungry with good things: and the rich he hath sent empty away.", "1:54": "He hath received Israel his servant, being mindful of his mercy.", "1:55": "As he spoke to our fathers: to Abraham and to his seed for ever.", "1:56": "And Mary abode with her about three months. And she returned to her own house.", "1:57": "Now Elizabeth's full time of being delivered was come: and she brought forth a son.", "1:58": "And her neighbors and kinsfolks heard that the Lord had shewed his great mercy towards her: and they congratulated with her.", "1:59": "And it came to pass that on the eighth day they came to circumcise the child: and they called him by his father's name Zachary.", "1:60": "And his mother answering, said: Not so. But he shall be called John.", "1:61": "And they said to her: There is none of thy kindred that is called by this name.", "1:62": "And they made signs to his father, how he would have him called.", "1:63": "And demanding a writing table, he wrote, saying: John is his name. And they all wondered.", "1:64": "And immediately his mouth was opened and his tongue loosed: and he spoke, blessing God.", "1:65": "And fear came upon all their neighbours: and all these things were noised abroad over all the hill country of Judea.", "1:66": "And all they that had heard them laid them up in their heart, saying: What an one, think ye, shall this child be? For the hand of the Lord was with him.", "1:67": "And Zachary his father was filled with the Holy Ghost. And he prophesied, saying:", "1:68": "Blessed be the Lord God of Israel: because he hath visited and wrought the redemption of his people.", "1:69": "And hath raised up an horn of salvation to us, in the house of David his servant.", "1:70": "As he spoke by the mouth of his holy prophets, who are from the beginning.", "1:71": "Salvation from our enemies and from the hand of all that hate us.", "1:72": "To perform mercy to our fathers and to remember his holy testament.", "1:73": "The oath, which he swore to Abraham our father, that he would grant to us.", "1:74": "That being delivered from the hand of our enemies, we may serve him without fear:", "1:75": "In holiness and justice before him, all our days.", "1:76": "And thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways:", "1:77": "To give knowledge of salvation to his people, unto the remission of their sins.", "1:78": "Through the bowels of the mercy of our God, in which the Orient from on high hath visited us:", "1:79": "To enlighten them that sit in darkness and in the shadow of death: to direct our feet into the way of peace.", "1:80": "And the child grew and was strengthened in spirit: and was in the deserts until the day of his manifestation to Israel.", "2:1": "And it came to pass that in those days there went out a decree from Caesar Augustus that the whole world should be enrolled.", "2:2": "This enrolling was first made by Cyrinus, the governor of Syria.", "2:3": "And all went to be enrolled, every one into his own city.", "2:4": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judea, to the city of David, which is called Bethlehem: because he was of the house and family of David.", "2:5": "To be enrolled with Mary his espoused wife, who was with child.", "2:6": "And it came to pass that when they were there, her days were accomplished that she should be delivered.", "2:7": "And she brought forth her first born son and wrapped him up in swaddling clothes and laid him in a manger: because there was no room for them in the inn.", "2:8": "And there were in the same country shepherds watching and keeping the night watches over their flock.", "2:9": "And behold an angel of the Lord stood by them and the brightness of God shone round about them: and they feared with a great fear.", "2:10": "And the angel said to them: Fear not; for, behold, I bring you good tidings of great joy that shall be to all the people:", "2:11": "For, this day is born to you a Saviour, who is Christ the Lord, in the city of David.", "2:12": "And this shall be a sign unto you. You shall find the infant wrapped in swaddling clothes and laid in a manger.", "2:13": "And suddenly there was with the angel a multitude of the heavenly army, praising God and saying:", "2:14": "Glory to God in the highest: and on earth peace to men of good will.", "2:15": "And it came to pass, after the angels departed from them into heaven, the shepherds said one to another: Let us go over to Bethlehem and let us see this word that is come to pass, which the Lord hath shewed to us.", "2:16": "And they came with haste: and they found Mary and Joseph, and the infant lying in the manger.", "2:17": "And seeing, they understood of the word that had been spoken to them concerning this child.", "2:18": "And all that heard wondered: and at those things that were told them by the shepherds.", "2:19": "But Mary kept all these words, pondering them in her heart.", "2:20": "And the shepherds returned, glorifying and praising God for all the things they had heard and seen, as it was told unto them."};
+const THEME_VERSE = { ref: "Luke 2:4-5", text: "And Joseph also went up from Galilee, out of the city of Nazareth, into Judea, to the city of David, which is called Bethlehem: because he was of the house and family of David. To be enrolled with Mary his espoused wife, who was with child." };
 /* ====================================== */
 
 const COLORS = ["#1f4fa3","#c0392b","#2a8c82","#8e44ad","#d35400","#2c3e50","#b8860b","#e84393","#16a085","#6d4c41","#3d5afe","#7f8c8d"];
@@ -240,14 +242,13 @@ $("day").value = today; $("day").max = today;
 /* ---------- hero ---------- */
 if (HERO_IMAGE) { const svg = $("hero").querySelector("svg"); const img = new Image(); img.alt = "Mary traveling to Bethlehem"; img.src = HERO_IMAGE; svg.replaceWith(img); $("hero").classList.add("photo"); }
 
-/* ---------- reflection ---------- */
+/* ---------- scripture ---------- */
 { const r = READINGS[dayNum-1];
-  if (r) { const [ch,a,b,title,extras] = r, url = "https://app.ascensionpress.com/bible/books/Luke/"+ch;
-    $("rRef").textContent = "Day "+dayNum+" · Luke "+ch+":"+a+"–"+b;
-    $("rText").textContent = title;
-    $("rNote").innerHTML = `<a class="read" href="${url}" target="_blank" rel="noopener">Read Luke ${ch}:${a}–${b} in the Ascension Bible</a>`
-      + `<span class="hint">Opens Luke ${ch}; scroll to verse ${a}.</span>`
-      + (extras.length ? `<span class="hint" style="margin-top:12px">Also in Ascension beside these verses:</span><ul class="extras">${extras.map(x=>`<li><a href="${url}" target="_blank" rel="noopener">${esc(x)}</a></li>`).join("")}</ul>` : "");
+  if (r) { const [ch,a,b,title] = r, url = "https://app.ascensionpress.com/bible/books/Luke/"+ch;
+    $("rRef").textContent = "Day "+dayNum+" · Luke "+ch+":"+a+"–"+b+" · "+title;
+    let html = ""; for (let v=a; v<=b; v++) html += `<sup>${v}</sup>${esc(VERSES[ch+":"+v]||"")} `;
+    $("rText").innerHTML = html;
+    $("rNote").innerHTML = `<span class="hint" style="text-align:left">Douay-Rheims Bible</span><a class="read ghostlink" href="${url}" target="_blank" rel="noopener">Read in the Ascension Bible app</a>`;
   } else { $("rRef").textContent = THEME_VERSE.ref; $("rText").textContent = THEME_VERSE.text; $("rNote").textContent = dayNum < 1 ? "Daily readings begin on the first Sunday of Advent." : "Merry Christmas!"; }
 }
 
