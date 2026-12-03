@@ -118,6 +118,13 @@ dialog::backdrop{background:#0b1a3acc}
     <div class="cap">Walking with Mary and Joseph, Nazareth to Bethlehem</div>
   </section>
 
+  <section class="card" aria-labelledby="rTitle">
+    <h2 id="rTitle">Today's scripture</h2>
+    <div class="ref" id="rRef"></div>
+    <p class="verse" id="rText"></p>
+    <p class="sub" id="rNote" style="margin:0"></p>
+  </section>
+
   <section class="card" aria-labelledby="mapTitle">
     <h2 id="mapTitle">The road to Bethlehem</h2>
     <p class="sub">90 miles each, from the first Sunday of Advent to Christmas Eve.</p>
@@ -155,13 +162,6 @@ dialog::backdrop{background:#0b1a3acc}
     <div id="walkers"><p class="empty">Loading…</p></div>
     <p class="note" id="editHint">Tap a name to change it or leave the journey.</p>
     <button class="btn ghost" type="button" id="addBtn">Add a walker</button>
-  </section>
-
-  <section class="card" aria-labelledby="rTitle">
-    <h2 id="rTitle">Today's scripture</h2>
-    <div class="ref" id="rRef"></div>
-    <p class="verse" id="rText"></p>
-    <p class="sub" id="rNote" style="margin:0"></p>
   </section>
 
   <section class="card" aria-labelledby="fTitle">
@@ -429,7 +429,7 @@ $("removeBtn").addEventListener("click", async () => { const rb = $("removeBtn")
   catch(e){ rb.textContent = "Couldn't remove. Try again"; delete rb.dataset.sure; } });
 
 /* ---------- auto-update: reload when a newer version is published ---------- */
-const APP_VERSION = "2026-11-29b";
+const APP_VERSION = "2026-12-03a";
 function checkUpdate(){
   fetch("version.txt?t="+Date.now(), {cache:"no-store"}).then(r => r.ok ? r.text() : "").then(v => { v = v.trim();
     if (!v || v === APP_VERSION) return;
