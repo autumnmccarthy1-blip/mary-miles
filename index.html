@@ -241,10 +241,11 @@ const THEME_VERSE = { ref: "Luke 2:4-5", text: "And Joseph also went up from Gal
 /* Christmas: from this day on, the Nativity picture and this verse take over. */
 const CHRISTMAS = "2026-12-25";
 const CHRISTMAS_IMAGE = "nativity.jpg";
-/* From this day on, the three wise men replace the Nativity picture; the verse stays. */
+/* From this day on, the three wise men picture, its white text and its verse replace the Nativity. */
 const WISEMEN = "2026-12-26";
 const WISEMEN_IMAGE = "wisemen.jpg";
 const WISEMEN_CAPTION = "Keep your journey going with the Magi on their journey to Bethlehem";  // white text on the picture
+const WISEMEN_VERSE = { ref: "Matthew 2:9-11", text: "After their audience with the king they set out. And behold, the star that they had seen at its rising preceded them, until it came and stopped over the place where the child was. They were overjoyed at seeing the star, and on entering the house they saw the child with Mary his mother. They prostrated themselves and did him homage. Then they opened their treasures and offered him gifts of gold, frankincense, and myrrh." };
 const CHRISTMAS_VERSE = { ref: "Luke 2:15-16", text: "When the angels went away from them to heaven, the shepherds said to one another, “Let us go, then, to Bethlehem to see this thing that has taken place, which the Lord has made known to us.” So they went in haste and found Mary and Joseph, and the infant lying in the manger." };
 /* ====================================== */
 
@@ -268,7 +269,7 @@ const isChristmas = today >= CHRISTMAS, isWisemen = today >= WISEMEN;
 const totalDays = Math.round((parseDay(END)-parseDay(START))/864e5)+1;
 const dayNum = Math.round((parseDay(today)-parseDay(START))/864e5)+1;
 const paceMiles = Math.max(0, Math.min(GOAL, GOAL*dayNum/totalDays));
-$("dayLabel").innerHTML = dayNum < 1 ? "<b>Starts Nov 29</b>Advent" : dayNum > totalDays ? "<b>Merry Christmas</b>journey's end" : "<b>Day "+dayNum+"</b>of "+totalDays;
+$("dayLabel").innerHTML = dayNum < 1 ? "<b>Starts Nov 29</b>Advent" : dayNum > totalDays ? "<b>Merry Christmas</b>"+(isWisemen ? "" : "journey's end") : "<b>Day "+dayNum+"</b>of "+totalDays;
 $("day").value = today; $("day").max = today;
 
 /* ---------- survey link: hidden once this phone has sent answers ---------- */
@@ -287,7 +288,7 @@ if (hero) { const svg = $("hero").querySelector("svg"); const img = new Image();
     let html = ""; for (let v=a; v<=b; v++) html += `<sup>${v}</sup>${esc(VERSES[ch+":"+v]||"")} `;
     $("rText").innerHTML = html;
     $("rNote").innerHTML = `<span class="hint" style="text-align:left">Douay-Rheims Bible</span><a class="read ghostlink" href="${url}" target="_blank" rel="noopener">Read in the Ascension Bible app</a>`;
-  } else { const v = isChristmas ? CHRISTMAS_VERSE : THEME_VERSE; $("rRef").textContent = v.ref; $("rText").textContent = v.text; $("rNote").textContent = dayNum < 1 ? "Daily readings begin on the first Sunday of Advent." : "Merry Christmas!"; }
+  } else { const v = isWisemen ? WISEMEN_VERSE : isChristmas ? CHRISTMAS_VERSE : THEME_VERSE; $("rRef").textContent = v.ref; $("rText").textContent = v.text; $("rNote").textContent = dayNum < 1 ? "Daily readings begin on the first Sunday of Advent." : "Merry Christmas!"; }
   if (isChristmas) $("hero").after($("rTitle").closest("section"));   // verse sits right under the picture
 }
 
