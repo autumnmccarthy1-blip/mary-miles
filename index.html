@@ -241,6 +241,10 @@ const THEME_VERSE = { ref: "Luke 2:4-5", text: "And Joseph also went up from Gal
 /* Christmas: from this day on, the Nativity picture and this verse take over. */
 const CHRISTMAS = "2026-12-25";
 const CHRISTMAS_IMAGE = "nativity.jpg";
+/* From this day on, the three wise men replace the Nativity picture; the verse stays. */
+const WISEMEN = "2026-12-26";
+const WISEMEN_IMAGE = "wisemen.jpg";
+const WISEMEN_CAPTION = "";            // white text on the picture; empty keeps the usual words
 const CHRISTMAS_VERSE = { ref: "Luke 2:15-16", text: "When the angels went away from them to heaven, the shepherds said to one another, “Let us go, then, to Bethlehem to see this thing that has taken place, which the Lord has made known to us.” So they went in haste and found Mary and Joseph, and the infant lying in the manger." };
 /* ====================================== */
 
@@ -260,7 +264,7 @@ let walkers = [], entries = [], activity = "walk", backend = null;
 
 /* ---------- day / pace ---------- */
 const today = ymd(new Date());
-const isChristmas = today >= CHRISTMAS;
+const isChristmas = today >= CHRISTMAS, isWisemen = today >= WISEMEN;
 const totalDays = Math.round((parseDay(END)-parseDay(START))/864e5)+1;
 const dayNum = Math.round((parseDay(today)-parseDay(START))/864e5)+1;
 const paceMiles = Math.max(0, Math.min(GOAL, GOAL*dayNum/totalDays));
@@ -272,8 +276,9 @@ const hideThoughts = () => { $("thoughts").hidden = store.get("mm-survey") === "
 hideThoughts(); addEventListener("pageshow", hideThoughts);
 
 /* ---------- hero ---------- */
-const hero = isChristmas ? CHRISTMAS_IMAGE : HERO_IMAGE;
-if (hero) { const svg = $("hero").querySelector("svg"); const img = new Image(); img.alt = isChristmas ? "Mary and Joseph with the infant Jesus in the manger" : "Mary traveling to Bethlehem"; img.src = hero; svg.replaceWith(img); $("hero").classList.add("photo"); if (isChristmas) $("hero").classList.add("nativity"); }
+if (isWisemen && WISEMEN_CAPTION) $("hero").querySelector(".cap").textContent = WISEMEN_CAPTION;
+const hero = isWisemen ? WISEMEN_IMAGE : isChristmas ? CHRISTMAS_IMAGE : HERO_IMAGE;
+if (hero) { const svg = $("hero").querySelector("svg"); const img = new Image(); img.alt = isWisemen ? "The three wise men traveling by camel, following the star" : isChristmas ? "Mary and Joseph with the infant Jesus in the manger" : "Mary traveling to Bethlehem"; img.src = hero; svg.replaceWith(img); $("hero").classList.add("photo"); if (isChristmas) $("hero").classList.add("nativity"); }
 
 /* ---------- scripture ---------- */
 { const r = READINGS[dayNum-1];
@@ -283,7 +288,7 @@ if (hero) { const svg = $("hero").querySelector("svg"); const img = new Image();
     $("rText").innerHTML = html;
     $("rNote").innerHTML = `<span class="hint" style="text-align:left">Douay-Rheims Bible</span><a class="read ghostlink" href="${url}" target="_blank" rel="noopener">Read in the Ascension Bible app</a>`;
   } else { const v = isChristmas ? CHRISTMAS_VERSE : THEME_VERSE; $("rRef").textContent = v.ref; $("rText").textContent = v.text; $("rNote").textContent = dayNum < 1 ? "Daily readings begin on the first Sunday of Advent." : "Merry Christmas!"; }
-  if (isChristmas) $("hero").after($("rTitle").closest("section"));   // verse sits right under the Nativity
+  if (isChristmas) $("hero").after($("rTitle").closest("section"));   // verse sits right under the picture
 }
 
 /* ---------- map ---------- */
@@ -446,7 +451,7 @@ $("removeBtn").addEventListener("click", async () => { const rb = $("removeBtn")
   catch(e){ rb.textContent = "Couldn't remove. Try again"; delete rb.dataset.sure; } });
 
 /* ---------- auto-update: reload when a newer version is published ---------- */
-const APP_VERSION = "2026-12-24a";
+const APP_VERSION = "2026-12-24b";
 function checkUpdate(){
   fetch("version.txt?t="+Date.now(), {cache:"no-store"}).then(r => r.ok ? r.text() : "").then(v => { v = v.trim();
     if (!v || v === APP_VERSION) return;
