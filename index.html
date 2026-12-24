@@ -87,6 +87,10 @@ button.walker:first-child{border-top:0}
 .note{font-size:13px;color:var(--soft);text-align:center;margin:6px 0 0}
 .empty{color:var(--soft);font-size:15px;text-align:center;padding:10px 0}
 .banner{background:#fff4d1;color:#5a4300;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px;display:none}
+.thoughts{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;color:var(--soft);font-size:14px;text-decoration:none;border:1.5px solid var(--gold)}
+.thoughts b{display:block;font:700 21px/1.2 "Cormorant Garamond",serif;color:var(--ink)}
+.thoughts [aria-hidden]{font-size:28px;line-height:1;color:var(--gold)}
+.thoughts[hidden]{display:none}
 dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,420px);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0b1a3acc}
 @media (prefers-reduced-motion:no-preference){.mk{transition:transform .8s ease}.walker .bar i{transition:width .8s ease}}
@@ -117,6 +121,8 @@ dialog::backdrop{background:#0b1a3acc}
     </svg>
     <div class="cap">Walking with Mary and Joseph, Nazareth to Bethlehem</div>
   </section>
+
+  <a class="card thoughts" id="thoughts" href="survey.html"><span><b>Share your thoughts</b>Help make Mary Miles better</span><span aria-hidden="true">›</span></a>
 
   <section class="card" aria-labelledby="rTitle">
     <h2 id="rTitle">Today's scripture</h2>
@@ -255,6 +261,10 @@ const dayNum = Math.round((parseDay(today)-parseDay(START))/864e5)+1;
 const paceMiles = Math.max(0, Math.min(GOAL, GOAL*dayNum/totalDays));
 $("dayLabel").innerHTML = dayNum < 1 ? "<b>Starts Nov 29</b>Advent" : dayNum > totalDays ? "<b>Merry Christmas</b>journey's end" : "<b>Day "+dayNum+"</b>of "+totalDays;
 $("day").value = today; $("day").max = today;
+
+/* ---------- survey link: hidden once this phone has sent answers ---------- */
+const hideThoughts = () => { $("thoughts").hidden = store.get("mm-survey") === "done"; };
+hideThoughts(); addEventListener("pageshow", hideThoughts);
 
 /* ---------- hero ---------- */
 if (HERO_IMAGE) { const svg = $("hero").querySelector("svg"); const img = new Image(); img.alt = "Mary traveling to Bethlehem"; img.src = HERO_IMAGE; svg.replaceWith(img); $("hero").classList.add("photo"); }
@@ -429,7 +439,7 @@ $("removeBtn").addEventListener("click", async () => { const rb = $("removeBtn")
   catch(e){ rb.textContent = "Couldn't remove. Try again"; delete rb.dataset.sure; } });
 
 /* ---------- auto-update: reload when a newer version is published ---------- */
-const APP_VERSION = "2026-12-03a";
+const APP_VERSION = "2026-12-23a";
 function checkUpdate(){
   fetch("version.txt?t="+Date.now(), {cache:"no-store"}).then(r => r.ok ? r.text() : "").then(v => { v = v.trim();
     if (!v || v === APP_VERSION) return;

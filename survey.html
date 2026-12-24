@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mary Miles: Share your thoughts</title>
+<meta name="description" content="A few short questions for everyone who walked with Mary Miles.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#122a5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4fb,#0b1a3a);--card:light-dark(#ffffff,#132a57);--ink:light-dark(#122a5c,#eef4fb);
+--soft:light-dark(#4a6290,#a9c3e6);--line:light-dark(#d6e3f3,#24427a);--blue:#122a5c;--sky:#a9c8ec;--gold:#c9a227;--gold2:#e9c968;
+--field:light-dark(#f5f9fe,#0f2249)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 18px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px #0003}
+header svg{flex:none}
+header h1{font:700 30px/1 "Cormorant Garamond",serif;margin:0;letter-spacing:.01em}
+header a{margin-left:auto;color:#fff;font-size:15px;min-height:44px;line-height:44px}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px #0001,0 6px 24px #12305d14}
+.intro{padding:10px 4px 18px}
+.intro h2{font-size:32px}
+.intro p{margin:8px 0 0;color:var(--soft)}
+h2{font:700 25px/1.15 "Cormorant Garamond",serif;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--soft);font-size:14px;margin:-4px 0 10px}
+label,.lab{display:block;font-weight:600;font-size:15px;margin:16px 0 8px}
+textarea,input{display:block;width:100%;font:16px/1.45 "Nunito Sans",sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);min-height:48px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px;font:600 15px "Nunito Sans",sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--gold)}
+.btn{display:block;width:100%;min-height:52px;line-height:52px;border:0;border-radius:14px;background:var(--gold);color:#13234a;font:700 17px/52px "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 2px 0 #9c7c16;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.6}
+.msg{min-height:24px;margin:12px 0 0;font-size:15px;text-align:center}
+#thanks{text-align:center;padding:40px 22px}
+#thanks p{margin:0 0 24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <svg width="34" height="34" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-19 3-3 19 0 3 3 0 19-3 3-19 0-3-3Z" fill="#c9a227"/><path d="M0-10 2-2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="#f0d27a" transform="rotate(45)"/><circle r="3" fill="#fff4d6"/></svg>
+  <h1>Mary Miles</h1>
+  <a href="./">Back to app</a>
+</header>
+<main>
+  <form id="form" autocomplete="off">
+    <div class="intro">
+      <h2>Share your thoughts</h2>
+      <p>Thank you for walking to Bethlehem with us. Answer as many or as few of these as you like. Your answers are private and come only to me.</p>
+    </div>
+    <section class="card" role="group" aria-labelledby="q1">
+      <h2 id="q1">What was your favorite part?</h2>
+      <p class="sub">Choose any that fit.</p>
+      <div class="chips" data-name="favorite" data-multi="1" role="group" aria-labelledby="q1"><button type="button" aria-pressed="false">The map</button><button type="button" aria-pressed="false">Logging my miles</button><button type="button" aria-pressed="false">The daily scripture</button><button type="button" aria-pressed="false">Walking together</button><button type="button" aria-pressed="false">How simple it is</button></div>
+      <label for="favorite_notes">Tell me more, if you like</label>
+      <textarea id="favorite_notes" name="favorite_notes" rows="2" maxlength="2000"></textarea>
+    </section>
+    <section class="card" role="group" aria-labelledby="q2">
+      <h2 id="q2">Did you keep logging your miles?</h2>
+      <div class="chips" data-name="kept_logging" data-multi="0" role="group" aria-labelledby="q2"><button type="button" aria-pressed="false">The whole way</button><button type="button" aria-pressed="false">Off and on</button><button type="button" aria-pressed="false">I stopped</button></div>
+      <label for="kept_logging_notes">What kept you coming back, or what made you stop?</label>
+      <textarea id="kept_logging_notes" name="kept_logging_notes" rows="2" maxlength="2000"></textarea>
+    </section>
+    <section class="card" role="group" aria-labelledby="q3">
+      <h2 id="q3">Was anything confusing or annoying?</h2>
+      <p class="sub">Choose any that fit.</p>
+      <div class="chips" data-name="confusing" data-multi="1" role="group" aria-labelledby="q3"><button type="button" aria-pressed="false">No, it was easy</button><button type="button" aria-pressed="false">Getting it on my phone</button><button type="button" aria-pressed="false">Logging miles</button><button type="button" aria-pressed="false">Something else</button></div>
+      <label for="confusing_notes">What happened?</label>
+      <textarea id="confusing_notes" name="confusing_notes" rows="2" maxlength="2000"></textarea>
+    </section>
+    <section class="card" role="group" aria-labelledby="q4">
+      <h2 id="q4">Did you read the daily scripture in the app?</h2>
+      <div class="chips" data-name="scripture" data-multi="0" role="group" aria-labelledby="q4"><button type="button" aria-pressed="false">Most days</button><button type="button" aria-pressed="false">Sometimes</button><button type="button" aria-pressed="false">Not really</button></div>
+      <p class="lab" id="scripture_more_l">Would you want anything more with it?</p>
+      <p class="sub">Choose any that fit.</p>
+      <div class="chips" data-name="scripture_more" data-multi="1" role="group" aria-labelledby="scripture_more_l"><button type="button" aria-pressed="false">Add a short reflection</button><button type="button" aria-pressed="false">Add a prayer</button><button type="button" aria-pressed="false">Keep it as it is</button></div>
+    </section>
+    <section class="card" role="group" aria-labelledby="q5">
+      <h2 id="q5">How did you feel about seeing everyone's miles?</h2>
+      <p class="sub">Choose any that fit.</p>
+      <div class="chips" data-name="seeing_miles" data-multi="1" role="group" aria-labelledby="q5"><button type="button" aria-pressed="false">It encouraged me</button><button type="button" aria-pressed="false">No difference</button><button type="button" aria-pressed="false">I'd rather walk privately</button><button type="button" aria-pressed="false">I'd like a smaller group</button></div>
+    </section>
+    <section class="card" role="group" aria-labelledby="q6">
+      <h2 id="q6">If I added just one thing, what should it be?</h2>
+      <textarea id="add_one_thing" name="add_one_thing" rows="2" maxlength="2000" aria-labelledby="q6"></textarea>
+    </section>
+    <section class="card" role="group" aria-labelledby="q7">
+      <h2 id="q7">What should I never change?</h2>
+      <textarea id="never_change" name="never_change" rows="2" maxlength="2000" aria-labelledby="q7"></textarea>
+    </section>
+    <section class="card" role="group" aria-labelledby="q8">
+      <h2 id="q8">Would you do another journey like this, maybe for Lent?</h2>
+      <div class="chips" data-name="another_journey" data-multi="0" role="group" aria-labelledby="q8"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">Maybe</button><button type="button" aria-pressed="false">No</button></div>
+      <label for="who_to_invite">Who would you invite?</label>
+      <textarea id="who_to_invite" name="who_to_invite" rows="2" maxlength="2000"></textarea>
+    </section>
+    <section class="card">
+      <label for="name" style="margin-top:0">Your name (optional)</label>
+      <input id="name" name="name" maxlength="60">
+    </section>
+    <button class="btn" type="submit" id="send">Send my answers</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+  <section class="card" id="thanks" tabindex="-1" hidden>
+    <h2>Thank you!</h2>
+    <p>Your answers were sent. God bless you on the rest of the journey.</p>
+    <a class="btn" href="./">Back to Mary Miles</a>
+  </section>
+</main>
+<script>
+{
+const SUPABASE_URL = "https://lmnuqkipliihoourcppk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_YVfRgVj9Op5VdIZLH41F-A_dZtKO6hL";
+const $ = id => document.getElementById(id);
+document.querySelectorAll(".chips").forEach(box => box.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") === "true";
+  if (box.dataset.multi === "0") box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+  b.setAttribute("aria-pressed", String(!on));
+}));
+function answers(){
+  const a = {};
+  document.querySelectorAll(".chips").forEach(box => {
+    const v = [...box.querySelectorAll("[aria-pressed=true]")].map(b => b.textContent).join(", "); if (v) a[box.dataset.name] = v; });
+  document.querySelectorAll("textarea,input").forEach(el => { const v = el.value.trim(); if (v) a[el.name] = v; });
+  return a;
+}
+$("form").addEventListener("submit", async ev => { ev.preventDefault();
+  const a = answers();
+  if (!Object.keys(a).some(k => k !== "name")) { $("msg").textContent = "Answer at least one question first."; return; }
+  $("send").disabled = true; $("msg").textContent = "Sending…";
+  try {
+    const h = {apikey:SUPABASE_KEY, "Content-Type":"application/json", Prefer:"return=minimal"}; if (SUPABASE_KEY.startsWith("eyJ")) h.Authorization = "Bearer "+SUPABASE_KEY;
+    const r = await fetch(SUPABASE_URL+"/rest/v1/survey_answers", {method:"POST", headers:h, body:JSON.stringify(a)});
+    if (!r.ok) throw new Error(r.status);
+    try { localStorage.setItem("mm-survey", "done"); } catch(e){}
+    $("form").hidden = true; $("thanks").hidden = false; $("thanks").focus(); scrollTo(0,0);
+  } catch(e) { $("msg").textContent = "That didn't send. Your answers are still here, so please try again."; }
+  $("send").disabled = false;
+});
+}
+</script>
+</body>
+</html>
